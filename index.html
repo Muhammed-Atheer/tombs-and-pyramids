@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>داخل المقابر والأهرامات</title>
+<meta name="description" content="امشِ بنفسك داخل 6 مقابر و7 أهرامات مصرية من عصر الأسرة الأولى إلى الخامسة، بمقاساتها، من الموبايل أو الكمبيوتر.">
+<meta name="theme-color" content="#15120E">
+<meta property="og:type" content="website"><meta property="og:title" content="داخل المقابر والأهرامات"><meta property="og:description" content="امشِ بنفسك داخل 6 مقابر و7 أهرامات مصرية من عصر الأسرة الأولى إلى الخامسة، بمقاساتها، من الموبايل أو الكمبيوتر."><meta property="og:url" content="https://muhammed-atheer.github.io/tombs-and-pyramids/"><meta property="og:image" content="https://muhammed-atheer.github.io/tombs-and-pyramids/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_EG"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="walk.css?v=1">
+</head>
+<body>
+<main id="home">
+  <div class="hero"><img src="i/hero.webp" alt="البهو الكبير داخل هرم خوفو كما يظهر في الجولة" id="heroimg">
+    <img class="logo" src="i/logo.webp" alt="ATHEER STUDIO"><button id="share">مشاركة</button>
+    <div class="ht"><h1>داخل المقابر والأهرامات</h1><p id="lead">امشِ بنفسك داخل كل أثر، من مدخله إلى حجرة الدفن، بمقاساته الحقيقية.</p></div>
+  </div>
+  <div id="lists"></div>
+  <section class="notes"><h2>عن هذه الجولة</h2>
+    <p>الأماكن مبنية بالمقاسات المنشورة للممرات والحجرات. وما لم يُنشر مقاسه، أو ضاع من البناء، قُدِّر تقديرًا، ويُذكر ذلك في موضعه.</p>
+    <p>مواعيد الفتح والأماكن المتاحة للزيارة تتغير، فراجع وزارة السياحة والآثار قبل أي زيارة.</p>
+    <p class="cr" id="credits"></p></section>
+</main>
+<div id="walk" hidden>
+  <canvas id="cv" tabindex="0" aria-label="منظر الجولة"></canvas>
+  <img class="wm" src="i/logo.webp" alt=""><div id="marks"></div><div id="fade"></div>
+  <div class="top"><button id="back" class="b" aria-label="رجوع إلى قائمة الأماكن"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><span>الأماكن</span></button>
+    <div id="room"><b></b><i></i><small></small></div>
+    <button id="mini" aria-label="المسقط والقطاع"><canvas width="220" height="220"></canvas></button></div>
+  <div id="stick" aria-hidden="true"><span></span></div>
+  <div class="tools"><button id="tor" class="r" aria-label="الكشاف" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1.6 5.2V21H8.600V8.200zM8.400 8.200h7.200M12 11.500v3"/></svg></button><button id="snd" class="r" aria-label="الصوت" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/></svg></button><button id="full" class="r" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <button id="next"><span>المعلومة التالية</span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <article id="card" hidden><button id="cx" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><figure hidden><img alt=""><figcaption></figcaption></figure><div><h3></h3><i></i><p></p><small></small></div></article>
+  <div id="intro" hidden><div><small id="ik"></small><h2 id="it"></h2><i id="ie"></i><p id="ix"></p><p id="iv" class="v"></p><div class="go"><button id="g1">امشِ بنفسك</button><button id="g2">جولة موجّهة</button></div><p id="ih" class="h"></p></div></div>
+  <div id="load" hidden><div><b></b><div class="bar"><span></span></div><small></small></div></div>
+  <div id="map" hidden><header><b></b><button id="mx" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="mc"><canvas></canvas></div><p>اضغط على أي نقطة ذهبية لتنتقل إليها.</p></div>
+</div>
+<script src="sites.js?v=1"></script><script src="gl.js?v=1"></script><script src="walk.js?v=1"></script><script src="app.js?v=1"></script>
+</body>
+</html>
