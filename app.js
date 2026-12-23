@@ -8,7 +8,7 @@ const svgText=(el,t)=>{el.textContent=t||'';};
  $('#credits').textContent=CREDITS;}
 /* ---- loading, with real progress */
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' م.ب':Math.round(n/1024)+' ك.ب';
-async function grab(u,on){const r=await fetch(u+'?v=1');if(!r.ok)throw Error(u+' '+r.status);if(!r.body||!r.body.getReader){const b=await r.blob();on(b.size);return b;}const R=r.body.getReader(),P=[];for(;;){const{done,value}=await R.read();if(done)break;P.push(value);on(value.length);}return new Blob(P,{type:r.headers.get('content-type')||''});}
+async function grab(u,on){const r=await fetch(u+'?v=2');if(!r.ok)throw Error(u+' '+r.status);if(!r.body||!r.body.getReader){const b=await r.blob();on(b.size);return b;}const R=r.body.getReader(),P=[];for(;;){const{done,value}=await R.read();if(done)break;P.push(value);on(value.length);}return new Blob(P,{type:r.headers.get('content-type')||''});}
 async function pic(b,z){const u=URL.createObjectURL(b.type?b:new Blob([b],{type:'image/webp'}));const i=new Image();i.src=u;await i.decode();if(z&&i.width!==z){const c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(i,0,0,z,z);URL.revokeObjectURL(u);return c;}setTimeout(()=>URL.revokeObjectURL(u),4000);return i;}
 const cache={};
 async function open(id){const s=SITES.find(x=>x.id===id);if(!s)return close();stop();S.site=s;home.hidden=true;W.hidden=false;$('#intro').hidden=true;$('#map').hidden=true;shut();marks.textContent='';const L=$('#load');L.hidden=false;$('b',L).textContent=s.ar;const bar=$('.bar span',L),sm=$('small',L);let got=0,all=s.size||4e6;const on=n=>{got+=n;const f=Math.min(1,got/Math.max(all,got));bar.style.transform=`scaleX(${f})`;sm.textContent='جاري التحميل  '+kb(got);};sm.textContent='جاري التحميل';bar.style.transform='scaleX(0)';
@@ -18,7 +18,7 @@ async function open(id){const s=SITES.find(x=>x.id===id);if(!s)return close();st
   if(!S.view)S.view=new View(cv);J.tiles=TILES;J.layer={};M.forEach((m,i)=>J.layer[m]=i);J.layer.glow=J.layer.sky=0;S.view.load(J,lm,M.map(m=>[cache[fn(m)],cache[fn(m)+'_n']]));{const F=M.map(fn);for(const k in cache)if(!F.includes(k.replace('_n','')))delete cache[k];}
   S.J=J;const w=S.walk=S.walk||new Walk(S.view);w.set(J);w.cb={zone:room,foot:foot};S.seen=new Set();S.cur=-1;S.order=J.order||J.info.map((_,i)=>i);mark();$('#tor').setAttribute('aria-pressed',w.tOn);room(w.zone);
   svgText($('#ik'),[s.dy,s.pl].filter(Boolean).join('  ·  '));svgText($('#it'),s.ar);svgText($('#ie'),s.en);svgText($('#ix'),s.x);svgText($('#iv'),s.v);$('#ih').textContent=matchMedia('(pointer:coarse)').matches?'العصا على اليسار للمشي، واسحب على الشاشة لتنظر حولك، أو المس الأرض لتمشي إليها.':'الأسهم أو W A S D للمشي، واسحب بالماوس لتنظر حولك، أو اضغط على الأرض لتمشي إليها.';
-  L.hidden=true;$('#intro').hidden=false;W.classList.add('pre');hud(false);S.run=true;S.last=0;fit();S.raf=requestAnimationFrame(loop);
+  L.hidden=true;$('#intro').hidden=false;W.classList.add('pre');hud(false);S.run=true;S.last=0;S.ms=[];S.pc=null;fit();S.raf=requestAnimationFrame(loop);
  }catch(e){console.error(e);sm.textContent=/webgl/i.test(e.message)?'هذا الجهاز لا يعرض الرسوم ثلاثية الأبعاد. جرّب متصفحًا أو جهازًا آخر.':'تعذّر التحميل. تأكد من الاتصال ثم أعد المحاولة.';bar.style.transform='scaleX(0)';const b=document.createElement('button');b.textContent='رجوع إلى الأماكن';b.className='b';b.style.margin='14px auto';b.onclick=()=>{b.remove();location.hash='';close();};L.firstElementChild.append(b);}}
 function stop(){S.run=false;cancelAnimationFrame(S.raf);hush();}
 function close(){stop();S.site=null;W.hidden=true;home.hidden=false;}
@@ -29,7 +29,13 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);h?open(h):clos
 /* ---- frame */
 function fit(){const w=W.clientWidth,h=W.clientHeight,d=Math.min(devicePixelRatio||1,2);const cap=Math.sqrt(1.9e6/(w*h));S.dpr=Math.min(d,cap)*S.q;S.view.size(w,h,S.dpr);S.w=w;S.h=h;}
 addEventListener('resize',()=>{if(S.run){fit();mini(true);if(!$('#map').hidden)bigmap();}});
-function loop(t){if(!S.run)return;S.raf=requestAnimationFrame(loop);const dt=S.last?Math.min(.05,(t-S.last)/1000):.016;if(S.last){S.ms.push(t-S.last);if(S.ms.length>=50){const m=[...S.ms].sort((a,b)=>a-b)[25];S.ms=[];if(m>27&&S.q>.5){S.q=Math.max(.5,S.q*.82);fit();}else if(m<17.5&&S.q<1&&!S.up){S.up=1;S.q=Math.min(1,S.q*1.1);fit();}}}S.last=t;frame(dt);}
+function loop(t){if(!S.run)return;S.raf=requestAnimationFrame(loop);const dt=S.last?Math.min(.05,(t-S.last)/1000):.016;if(S.last)pace(t-S.last);S.last=t;frame(dt);}
+/* sharpness follows the speed of the device. A page that the browser itself holds back (window behind another, battery saver at 30 a second) keeps its sharp picture */
+function pace(d){if(d>700)return;S.ms.push(d);if(S.ms.length<50)return;const m=[...S.ms].sort((a,b)=>a-b)[25],P=S.pc=S.pc||{n:0,up:0,cap:0,lo:0},set=q=>{S.q=q;fit();};S.ms=[];
+  if(P.lo){const q=P.lo;P.lo=0;if(m>27){P.up=9;return set(q);}}
+  if(P.n&&m<P.m*.88)P.n=0;else if(P.n>1){P.cap=P.m;P.n=0;return set(P.q);}
+  if(m>27&&S.q>.5&&!(m<P.cap*1.15)){if(!P.n){P.q=S.q;P.m=m;}P.n++;set(Math.max(.5,S.q*.82));}
+  else if(m<17.5&&S.q<1&&P.up<4){P.up++;P.lo=S.q;set(Math.min(1,S.q*1.1));}}
 function frame(dt){const w=S.walk;w.tick(dt);S.view.draw(w.view(S.w,S.h));place();S.mt=(S.mt||0)+dt;if(S.mt>.12){S.mt=0;mini();}amb(dt);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.run){S.pause=true;stop();}}else if(S.pause&&S.site){S.pause=false;S.run=true;S.last=0;S.raf=requestAnimationFrame(loop);if(S.snd)sound(true);}});
 /* ---- where am I */
